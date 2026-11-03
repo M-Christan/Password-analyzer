@@ -42,19 +42,19 @@ def reasoning(analysis):
         print("\t- Your password already exists in the wordlist")
         indication = 1
     
-    if re.match(r"^[a-z]+$", analysis["password"]): #if a password contains only lower characters
+    if re.match(r"^[a-z]+$", password): #if a password contains only lower characters
         print("\t- Your password contains only lower characters")
         indication = 1
         
-    elif re.match(r"^[A-Z]+$", analysis["password"]): #if a password contains only upper characters
+    elif re.match(r"^[A-Z]+$", password): #if a password contains only upper characters
         print("\t- Your password contains only upper characters")
         indication = 1
     
-    elif re.match(r"^[0-9]+$", analysis["password"]): #If a password contains only digits
+    elif re.match(r"^[0-9]+$", password): #If a password contains only digits
         print("\t- Your password contains only digits")
         indication = 1
 
-    elif re.match(r"^[a-zA-Z]+$", analysis["password"]): #if a password contains only characters
+    elif re.match(r"^[a-zA-Z]+$", password): #if a password contains only characters
         print("\t- Your password contains only characters")
         indication = 1
 
@@ -62,17 +62,17 @@ def reasoning(analysis):
         print("\t- Your password is too short")
         indication = 1
 
-    if re.search(r"(.{3,})\1", analysis["password"]) or re.search(r"(.)\1{3,}", analysis["password"]): #if the password contains repetition
+    if re.search(r"(.{3,})\1", password) or re.search(r"(.)\1{3,}", password): #if the password contains repetition
         print("\t- Your password contains repetition")
         indication = 1
 
     if analysis["contains_common_words"][0]: #if the password contains a common word
-        common_words = ""
-        for word in analysis["contains_common_words"][1]:
+        common_words = ", ".join(analysis["contains_common_words"][1])
+        """for word in analysis["contains_common_words"][1]:
             if word != analysis["contains_common_words"][1][len(analysis["contains_common_words"][1]) - 1]:
                 common_words += word + ", "
             else:
-                common_words += word
+                common_words += word"""
 
         print(f"\t- Your password contains common words: {common_words}")
         indication = 1

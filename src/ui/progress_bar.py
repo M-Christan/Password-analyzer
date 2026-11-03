@@ -3,8 +3,7 @@ def display_progress_bar(analysis):
 
     security_strength = analysis["security_strength"]
 
-
-    filled = max(0, min(int((security_strength)/5), 20))
+    filled = max(0, min(int(security_strength/5), 20))
 
     progress_bar = "[" + "="*filled + " "*(20-filled) + "]"
 

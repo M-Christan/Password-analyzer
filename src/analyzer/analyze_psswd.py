@@ -17,23 +17,24 @@ def analyze_password(password, words, common_words, sensitive):
             contains_common_words[1].append(word.casefold())
 
     if contains_common_words[0]:
-        l_string = contains_common_words[1][0]
-        u_common_words = []
+        longest_common_word = contains_common_words[1][0]
+        unique_common_words = []
 
-        for item in contains_common_words[1]:
-            if len(l_string) <= len(item):
-                l_string = item
+        for common_word in contains_common_words[1]: #This loop is used to get the longest word into the common words discovered
+            if len(longest_common_word) <= len(common_word):
+                longest_common_word = common_word
         
-        u_common_words.append(l_string)
+        unique_common_words.append(longest_common_word)
 
-        for item in contains_common_words[1]:
-            if item in l_string:
+        for common_word in contains_common_words[1]: #This loop make sure that every common word is unique
+            if common_word in longest_common_word:
                 pass
             else:
-                u_common_words.append(item)
-        
+                unique_common_words.append(item)
+
+        #To clear the previous common words and replace it with a new list with unique words
         contains_common_words[1].clear()
-        contains_common_words[1] = u_common_words
+        contains_common_words[1] = unique_common_words
 
     
     repetition = bool(detect_repetition(password))

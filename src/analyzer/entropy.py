@@ -6,7 +6,7 @@ def estimate_entropy(password):
     """To calculate the entropy of the password"""
 
     charset = 0
-    n = len(password)
+    size = len(password)
 
     if re.search(r"(?=.*[a-z])", password):
         charset += 26
@@ -23,6 +23,6 @@ def estimate_entropy(password):
     if charset == 0:
         return [0, 0]
     
-    entropy = n * math.log2(charset) #Entropy = Size * Log2(Sharset)
+    entropy = size * math.log2(charset) #Entropy = Size * Log2(charset)
 
     return [entropy, charset]

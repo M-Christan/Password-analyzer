@@ -41,6 +41,7 @@ def estimate_bruteforce(analysis):
     modern_GPU_APS = 40_000_000_000
     cluster_GPU_APS = 40_000_000_000_000
     standard_offline_APS = 50_000
+    # APS mean: Attempt Per Second
 
     print("\nEstimated bruteforce time:")
     if analysis["in_wordlist"]:

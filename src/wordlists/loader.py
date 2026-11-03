@@ -48,7 +48,7 @@ def load_user_file():
             path = input("[PATH] --> ")
 
             if path.upper() == "\\EXIT":
-                print("Thanks for using this parogram")
+                print("Thanks for using this program")
                 sys.exit(0)
 
         words = load_wordlist(path)
@@ -58,7 +58,7 @@ def load_user_file():
             path = input("[PATH] --> ")
 
             if path.upper() == "\\EXIT":
-                print("Thanks for using this parogram")
+                print("Thanks for using this program")
                 sys.exit(0)
 
             words = load_wordlist(path)

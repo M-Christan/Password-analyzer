@@ -47,8 +47,8 @@ def main(words):
 
             password = input("\033[34m" + prompt + "\033[0m")
 
-            if not password or password.strip() == "":
-                print("\033[33mpassword cannot be empty\033[0m")
+            if not password or not password.strip():
+                print("\033[33mPassword cannot be empty\033[0m")
                 continue
 
             if remove_spaces(password, 0).upper() == "\\EXIT":
@@ -79,7 +79,6 @@ def main(words):
 
             print()          
 
-
     except KeyboardInterrupt:
         print("\nThanks for using this program")
         sys.exit(0)
@@ -98,16 +97,16 @@ if __name__ == "__main__":
 
     possible_entry = ["1", "2", "3"]
 
-    choose_type_file = input("[1|2|3] --> ").strip()
+    choose_file_type = input("[1|2|3] --> ").strip()
 
-    while choose_type_file not in possible_entry:
+    while choose_file_type not in possible_entry:
         print("Wrong entry")
-        choose_type_file = input("[1|2|3] --> ").strip()
+        choose_file_type = input("[1|2|3] --> ").strip()
     
-    if choose_type_file == "2":
+    if choose_file_type == "2":
         words = load_user_file()
     
-    elif choose_type_file == "1":
+    elif choose_file_type == "1":
         if os.path.exists(default_path):
             words = load_wordlist(default_path)
         
