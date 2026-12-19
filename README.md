@@ -276,26 +276,6 @@ It is not intended to replace professional password auditing tools.
 
 ---
 
-## Future Improvements
-
-Planned features:
-
-- Keyboard pattern detection
-
-- Sequential character detection
-
-- Date/year detection
-
-- Additional password rules
-
-- Improved attack modeling
-
-- Unit tests
-
-- Better reporting
-
----
-
 ## License
 
 This project is licensed under the MIT License.
