@@ -1,3 +1,4 @@
+
 # Password Analyzer
 
 A Python-based password strength analyzer that combines entropy calculation, dictionary checks, pattern detection, and brute-force estimations to evaluate password security.
@@ -117,11 +118,15 @@ password-analyzer/
 |    |--- Screenshot-5.png
 |
 |--- Licenses/
-|    |--- derkc0de_LICENSE.txt
+|    |--- derkc0de_LICENSE
 |
 |--- data/
-     |--- common_words.txt
-     |--- darkc0de.txt
+|    |--- common_words.txt
+|    |--- darkc0de.txt
+|
+|--- one_file/
+     |--- one_file.py
+     |--- README.md
 ```
 
 ---
@@ -158,10 +163,23 @@ Launch the program:
 python main.py
 ```
 
-Choose:
+Once the program launched, choose one of the options below
 
-1. Built-in wordlist
-2. Custom wordlist
+```text
+Would you want to use your own wordlist or the wordlist built-in with this project
+1) Use wordlist built-in with this project
+2) Use your own wordlist
+3) exit
+```
+
+After that the wordlist is configured correctly, the program will prompt again about the case-sensitive of the analyze. Make your choice.
+
+```text
+Do you want the verification to be case-sensitive? [Default:yes]
+1) Yes
+2) No
+3) Exit
+```
 
 Then enter passwords to analyze.
 

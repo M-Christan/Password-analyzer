@@ -82,6 +82,10 @@ def main(words):
     except KeyboardInterrupt:
         print("\nThanks for using this program")
         sys.exit(0)
+    
+    except Exception as e:
+        print(f"An error occured: {e}")
+        sys.exit(0)
 
 
 if __name__ == "__main__":
